@@ -519,3 +519,94 @@ a:hover {
   padding-left: 1.25rem;
   list-style: disc;
 }
+
+
+/* ---------- Autenticação ---------- */
+.auth {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.auth--larga {
+  max-width: 760px;
+}
+
+.auth h1 {
+  text-align: center;
+}
+
+.auth__rodape {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.auth__rodape a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.form-secao {
+  margin: 1.25rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 1.1rem;
+}
+
+.form-secao:first-of-type {
+  margin-top: 0;
+}
+
+.dica {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+/* ---------- Usuário logado no menu ---------- */
+.menu__usuario {
+  padding: 0.5rem 0.9rem;
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.menu__form button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--raio);
+  color: #fff;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.menu__form button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Painel administrativo ---------- */
+.painel-card {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.painel-card:hover {
+  transform: translateY(-3px);
+}
+
+.painel-card strong {
+  display: block;
+  font-size: 2.2rem;
+  color: var(--cor-primaria);
+}
