@@ -28,3 +28,30 @@ function classe_ativa(string $pagina, string $atual): string
 {
     return $pagina === $atual ? 'ativo' : '';
 }
+
+function somente_digitos(string $valor): string
+{
+    return preg_replace('/\D/', '', $valor);
+}
+
+function validar_cpf(string $cpf): bool
+{
+    $cpf = somente_digitos($cpf);
+
+    if (strlen($cpf) !== 11 || preg_match('/^(\d)\1{10}$/', $cpf)) {
+        return false;
+    }
+
+    for ($t = 9; $t < 11; $t++) {
+        $soma = 0;
+        for ($i = 0; $i < $t; $i++) {
+            $soma += (int) $cpf[$i] * (($t + 1) - $i);
+        }
+        $digito = ((10 * $soma) % 11) % 10;
+        if ((int) $cpf[$t] !== $digito) {
+            return false;
+        }
+    }
+
+    return true;
+}
