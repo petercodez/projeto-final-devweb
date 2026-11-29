@@ -43,3 +43,17 @@
     gap: 1rem;
   }
 }
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .contato {
+    grid-template-columns: 1fr;
+  }
+}
