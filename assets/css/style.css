@@ -200,3 +200,102 @@ a:hover {
 .tabela tbody tr:hover {
   background: rgba(200, 150, 62, 0.08);
 }
+
+
+/* ---------- Cabeçalho e menu ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cor-primaria);
+  color: #fff;
+  box-shadow: var(--sombra);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--cor-destaque);
+}
+
+.logo:hover {
+  color: #fff;
+}
+
+.menu ul {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--raio);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.menu a.menu__destaque {
+  background: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+.menu a.menu__destaque:hover {
+  background: var(--cor-destaque-escura);
+}
+
+.menu-toggle {
+  display: none;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: auto;
+  padding-block: 1.5rem;
+  background: var(--cor-primaria-escura);
+  color: #e9dfd2;
+}
+
+.rodape__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rodape p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.rodape ul {
+  display: flex;
+  gap: 1rem;
+}
+
+.rodape a:hover {
+  color: var(--cor-destaque);
+}
