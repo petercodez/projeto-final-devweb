@@ -36,6 +36,26 @@ projeto-final-devweb/
 
 > O arquivo `config/database.php` contém credenciais locais e **não é versionado**.
 
+## Banco de dados
+
+O banco `livraria_db` é versionado por scripts SQL na pasta `database/`:
+
+| Arquivo | Função |
+|---|---|
+| `schema.sql` | cria o banco e as tabelas (recria do zero se já existirem) |
+| `seed.sql` | insere categorias, livros, usuários e um pedido de exemplo |
+
+### Restaurar o banco em outro computador
+
+**Pelo phpMyAdmin:** em `http://localhost/phpmyadmin`, aba **Importar**, importe `schema.sql` e depois `seed.sql`.
+
+### Usuários de teste (senha de demonstração: `Livraria@123`)
+
+| Perfil | E-mail |
+|---|---|
+| Administrador | admin@livraria.com |
+| Cliente | cliente@teste.com |
+
 ## Fluxo de trabalho
 
 - **GitHub Flow**: a `main` é sempre estável; todo trabalho é feito em branches e integrado por Pull Request.
