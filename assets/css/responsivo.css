@@ -1,0 +1,45 @@
+@media (max-width: 768px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.35rem; }
+
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--cor-primaria);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .menu.aberto {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rodape__conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 0.75rem;
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
