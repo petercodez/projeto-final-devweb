@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/funcoes.php';
+require_once __DIR__ . '/auth.php';
 
 $titulo_pagina = $titulo_pagina ?? '';
 $pagina_atual  = $pagina_atual ?? '';
@@ -34,7 +34,23 @@ $titulo_completo = $titulo_pagina !== ''
                 <li><a href="<?= url('pages/sobre.php') ?>" class="<?= classe_ativa('sobre', $pagina_atual) ?>">Sobre</a></li>
                 <li><a href="<?= url('pages/contato.php') ?>" class="<?= classe_ativa('contato', $pagina_atual) ?>">Contato</a></li>
                 <li><a href="<?= url('pages/carrinho.php') ?>" class="<?= classe_ativa('carrinho', $pagina_atual) ?>">Carrinho</a></li>
-                <li><a href="<?= url('pages/login.php') ?>" class="menu__destaque">Entrar</a></li>
+                <?php if (usuario_logado()): ?>
+                    <?php if (usuario_eh_admin()): ?>
+                        <li><a href="<?= url('admin/index.php') ?>" class="<?= classe_ativa('admin', $pagina_atual) ?>">Painel</a></li>
+                    <?php else: ?>
+                        <li><a href="<?= url('pages/meus-pedidos.php') ?>" class="<?= classe_ativa('pedidos', $pagina_atual) ?>">Meus pedidos</a></li>
+                    <?php endif; ?>
+                    <li class="menu__usuario">Olá, <?= e(explode(' ', $_SESSION['usuario_nome'])[0]) ?></li>
+                    <li>
+                        <form method="post" action="<?= url('pages/logout.php') ?>" class="menu__form">
+                            <?= campo_csrf() ?>
+                            <button type="submit">Sair</button>
+                        </form>
+                    </li>
+                <?php else: ?>
+                    <li><a href="<?= url('pages/login.php') ?>" class="<?= classe_ativa('login', $pagina_atual) ?>">Entrar</a></li>
+                    <li><a href="<?= url('pages/cadastro.php') ?>" class="menu__destaque">Criar conta</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
     </div>
