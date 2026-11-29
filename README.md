@@ -22,13 +22,19 @@ projeto-final-devweb/
 └── assets/      # css, js e imagens
 ```
 
-## Como executar
+## Configuração do ambiente (XAMPP)
 
-1. Instalar o XAMPP e iniciar **Apache** e **MySQL**.
-2. Clonar este repositório dentro de `C:\xampp\htdocs\`.
-3. Importar `database/schema.sql` e `database/seed.sql` no phpMyAdmin.
-4. Copiar `config/database.example.php` para `config/database.php`.
-5. Acessar `http://localhost/projeto-final-devweb/`.
+1. Instalar o **XAMPP** e iniciar **Apache** e **MySQL** no painel de controle.
+2. Clonar este repositório dentro de `C:\xampp\htdocs\`:
+   ```
+   git clone https://github.com/petercodez/projeto-final-devweb.git
+   ```
+3. Acessar `http://localhost/phpmyadmin` e criar o banco `livraria_db` com colação `utf8mb4_unicode_ci`.
+4. Copiar `config/database.example.php` para `config/database.php` e conferir as credenciais (padrão do XAMPP: usuário `root`, senha vazia).
+5. Importar os scripts da pasta `database/` (`schema.sql` e depois `seed.sql`) pelo phpMyAdmin, na aba **Importar**.
+6. Acessar `http://localhost/projeto-final-devweb/`.
+
+> O arquivo `config/database.php` contém credenciais locais e **não é versionado**.
 
 ## Fluxo de trabalho
 
