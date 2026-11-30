@@ -74,19 +74,8 @@
   font-size: 0.875rem;
 }
 
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .tabela .num {
   text-align: center;
-}
-
-.vazio {
-  padding: 2rem;
-  text-align: center;
-  color: var(--cor-texto-suave);
 }
 
 /* ---------- Formulários do painel ---------- */
@@ -146,34 +135,6 @@
 .estoque-baixo {
   color: var(--cor-erro);
   font-weight: 700;
-}
-
-/* ---------- Paginação ---------- */
-.paginacao {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-top: 1.25rem;
-}
-
-.paginacao a {
-  min-width: 2.2rem;
-  padding: 0.4rem 0.7rem;
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  text-align: center;
-}
-
-.paginacao a:hover {
-  border-color: var(--cor-destaque);
-}
-
-.paginacao a.ativo {
-  background: var(--cor-primaria);
-  border-color: var(--cor-primaria);
-  color: #fff;
 }
 
 /* ---------- Checkbox e capa atual ---------- */
