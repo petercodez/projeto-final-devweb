@@ -99,3 +99,113 @@
   gap: 0.75rem;
   margin-top: 1rem;
 }
+
+
+/* ---------- Livros ---------- */
+.form-admin--larga {
+  max-width: 820px;
+}
+
+.admin-busca select {
+  padding: 0.5rem 0.75rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.miniatura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 60px;
+  border-radius: 4px;
+  background: #efe4d3;
+  object-fit: cover;
+  font-size: 1.4rem;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.selo-ativo {
+  background: #e3f2e4;
+  color: var(--cor-sucesso);
+}
+
+.selo-inativo {
+  background: #eeeeee;
+  color: var(--cor-texto-suave);
+}
+
+.estoque-baixo {
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+/* ---------- Paginação ---------- */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.paginacao a {
+  min-width: 2.2rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.paginacao a:hover {
+  border-color: var(--cor-destaque);
+}
+
+.paginacao a.ativo {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+/* ---------- Checkbox e capa atual ---------- */
+.checkbox,
+.campo .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.campo .checkbox input {
+  width: auto;
+  padding: 0;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.capa-atual {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.capa-atual img {
+  width: 70px;
+  height: 94px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+}
