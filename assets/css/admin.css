@@ -170,3 +170,55 @@
   border: 1px solid var(--cor-borda);
   border-radius: 4px;
 }
+
+/* ---------- Pedidos ---------- */
+.selo-status-pendente  { background: #fff4d6; color: #8a6100; }
+.selo-status-pago      { background: #e1ecf9; color: #1f5fa8; }
+.selo-status-enviado   { background: #ece4f7; color: #5b3a9a; }
+.selo-status-entregue  { background: #e3f2e4; color: var(--cor-sucesso); }
+.selo-status-cancelado { background: #fbe3e3; color: var(--cor-erro); }
+
+.form-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.form-status select {
+  padding: 0.3rem 0.5rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.pedido {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+}
+
+.pedido__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pedido__topo h2 {
+  margin: 0;
+}
+
+.pedido-totais {
+  margin-top: 0.75rem;
+  text-align: right;
+}
+
+.card.pedido-totais {
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pedido-total {
+  font-size: 1.1rem;
+}
