@@ -13,7 +13,7 @@ try {
     $pdo = conectar();
     $categorias = $pdo->query('SELECT id, nome FROM categorias ORDER BY nome')->fetchAll();
     $destaques  = $pdo->query(
-        'SELECT id, titulo, autor, preco, capa
+        'SELECT id, titulo, autor, preco, capa, estoque
            FROM livros
           WHERE ativo = 1
           ORDER BY id DESC
@@ -66,23 +66,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php else: ?>
         <div class="grade">
             <?php foreach ($destaques as $livro): ?>
-                <?php $link = url('pages/livro.php?id=' . (int) $livro['id']); ?>
-                <article class="livro-card">
-                    <a class="livro-card__capa" href="<?= e($link) ?>">
-                        <?php if (!empty($livro['capa'])): ?>
-                            <img src="<?= e(url('assets/img/capas/' . $livro['capa'])) ?>"
-                                 alt="Capa do livro <?= e($livro['titulo']) ?>">
-                        <?php else: ?>
-                            <span class="livro-card__sem-capa" aria-hidden="true">📖</span>
-                        <?php endif; ?>
-                    </a>
-                    <div class="livro-card__info">
-                        <h3><a href="<?= e($link) ?>"><?= e($livro['titulo']) ?></a></h3>
-                        <p class="livro-card__autor"><?= e($livro['autor']) ?></p>
-                        <p class="livro-card__preco"><?= formatar_preco((float) $livro['preco']) ?></p>
-                        <a class="btn btn-primario btn-bloco" href="<?= e($link) ?>">Ver detalhes</a>
-                    </div>
-                </article>
+                <?php require __DIR__ . '/includes/card_livro.php'; ?>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
