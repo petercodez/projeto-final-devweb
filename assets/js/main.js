@@ -10,3 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
     botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
   });
 });
+
+document.addEventListener('submit', (evento) => {
+  const mensagem = evento.target.dataset.confirmar;
+
+  if (mensagem && !window.confirm(mensagem)) {
+    evento.preventDefault();
+  }
+});
