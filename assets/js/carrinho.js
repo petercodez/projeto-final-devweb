@@ -166,4 +166,105 @@ Carrinho.calcularParcelas = function (total) {
   return parcelas;
 };
 
+function criarElemento(tag, texto, classe) {
+  const elemento = document.createElement(tag);
+  if (texto !== undefined) {
+    elemento.textContent = texto;
+  }
+  if (classe) {
+    elemento.className = classe;
+  }
+  return elemento;
+}
+
+function atualizarValorParcela() {
+  const saida = document.getElementById('valor-parcela');
+  const select = document.getElementById('parcelas');
+  const numero = Number.parseInt(select.value, 10);
+  const { total } = Carrinho.calcularTotais();
+
+  saida.value = numero ? numero + 'x de ' + formatarPreco(arredondar(total / numero)) : '—';
+}
+
+function atualizarResumo() {
+  const t = Carrinho.calcularTotais();
+
+  document.getElementById('resumo-subtotal').value = formatarPreco(t.subtotal);
+  document.getElementById('resumo-desconto').value =
+    t.desconto > 0 ? '- ' + formatarPreco(t.desconto) : formatarPreco(0);
+  document.getElementById('resumo-frete').value =
+    t.frete === 0 ? 'Grátis' : formatarPreco(t.frete);
+  document.getElementById('resumo-total').value = formatarPreco(t.total);
+
+  const select = document.getElementById('parcelas');
+  const anterior = Number.parseInt(select.value, 10);
+  const opcoes = Carrinho.calcularParcelas(t.total);
+
+  select.replaceChildren();
+  opcoes.forEach((parcela) => {
+    const opcao = criarElemento(
+      'option',
+      parcela.numero + 'x de ' + formatarPreco(parcela.valor) + ' sem juros'
+    );
+    opcao.value = String(parcela.numero);
+    select.appendChild(opcao);
+  });
+
+  if (anterior >= 1 && anterior <= opcoes.length) {
+    select.value = String(anterior);
+  }
+  atualizarValorParcela();
+}
+
+function renderizarCarrinho() {
+  const corpo = document.getElementById('carrinho-corpo');
+  if (!corpo) {
+    return;
+  }
+
+  const urlLivro = document.getElementById('carrinho').dataset.urlLivro;
+  const temItens = Carrinho.itens.length > 0;
+
+  document.getElementById('carrinho-vazio').hidden = temItens;
+  document.getElementById('form-carrinho').hidden = !temItens;
+
+  corpo.replaceChildren();
+
+  Carrinho.itens.forEach((item) => {
+    const linha = document.createElement('tr');
+    linha.dataset.id = item.id;
+
+    const tdLivro = document.createElement('td');
+    const link = criarElemento('a', item.titulo);
+    link.href = urlLivro + '?id=' + item.id;
+    tdLivro.appendChild(link);
+
+    const tdPreco = criarElemento('td', formatarPreco(item.preco));
+
+    const tdQtd = document.createElement('td');
+    const campo = document.createElement('input');
+    campo.type = 'number';
+    campo.className = 'qtd-input';
+    campo.min = 1;
+    campo.max = item.estoque;
+    campo.value = item.quantidade;
+    campo.setAttribute('aria-label', 'Quantidade de ' + item.titulo);
+    tdQtd.appendChild(campo);
+
+    const tdSubtotal = criarElemento('td', formatarPreco(item.preco * item.quantidade));
+
+    const tdAcao = document.createElement('td');
+    const botao = criarElemento('button', 'Remover', 'btn-remover');
+    botao.type = 'button';
+    botao.dataset.acao = 'remover';
+    botao.setAttribute('aria-label', 'Remover ' + item.titulo);
+    tdAcao.appendChild(botao);
+
+    linha.append(tdLivro, tdPreco, tdQtd, tdSubtotal, tdAcao);
+    corpo.appendChild(linha);
+  });
+
+  atualizarResumo();
+}
+
 Carrinho.carregar();

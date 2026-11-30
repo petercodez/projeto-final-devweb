@@ -11,5 +11,6 @@
 </footer>
 
 <script src="<?= url('assets/js/main.js') ?>"></script>
+<script src="<?= url('assets/js/carrinho.js') ?>"></script>
 </body>
 </html>
