@@ -6,6 +6,8 @@ exigir_admin();
 
 $titulo_pagina = 'Painel administrativo';
 $pagina_atual  = 'admin';
+$admin_atual   = 'painel';
+$css_extra     = ['assets/css/admin.css'];
 
 $totais = conectar()->query(
     'SELECT (SELECT COUNT(*) FROM livros)     AS livros,
@@ -18,6 +20,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="container">
+    <?php require __DIR__ . '/../includes/admin_menu.php'; ?>
     <h1>Painel administrativo</h1>
     <p>Bem-vindo(a), <?= e($_SESSION['usuario_nome']) ?>.</p>
 
