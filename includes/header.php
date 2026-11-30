@@ -36,7 +36,7 @@ $titulo_completo = $titulo_pagina !== ''
                 <li><a href="<?= url('pages/catalogo.php') ?>" class="<?= classe_ativa('catalogo', $pagina_atual) ?>">Catálogo</a></li>
                 <li><a href="<?= url('pages/sobre.php') ?>" class="<?= classe_ativa('sobre', $pagina_atual) ?>">Sobre</a></li>
                 <li><a href="<?= url('pages/contato.php') ?>" class="<?= classe_ativa('contato', $pagina_atual) ?>">Contato</a></li>
-                <li><a href="<?= url('pages/carrinho.php') ?>" class="<?= classe_ativa('carrinho', $pagina_atual) ?>">Carrinho</a></li>
+                <li><a href="<?= url('pages/carrinho.php') ?>" class="<?= classe_ativa('carrinho', $pagina_atual) ?>">Carrinho <span class="carrinho-contador" data-carrinho-contador hidden>0</span></a></li>
                 <?php if (usuario_logado()): ?>
                     <?php if (usuario_eh_admin()): ?>
                         <li><a href="<?= url('admin/index.php') ?>" class="<?= classe_ativa('admin', $pagina_atual) ?>">Painel</a></li>
