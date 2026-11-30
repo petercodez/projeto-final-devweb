@@ -267,4 +267,107 @@ function renderizarCarrinho() {
   atualizarResumo();
 }
 
+function atualizarContador() {
+  const total = Carrinho.totalItens();
+  document.querySelectorAll('[data-carrinho-contador]').forEach((elemento) => {
+    elemento.textContent = total;
+    elemento.hidden = total === 0;
+  });
+}
+
+function iniciarBotaoAdicionar() {
+  const botao = document.getElementById('btn-adicionar');
+  if (!botao) {
+    return;
+  }
+
+  const bloco = botao.closest('.comprar');
+  const campoQtd = document.getElementById('quantidade');
+  const aviso = criarElemento('p', '', 'aviso-carrinho');
+  aviso.setAttribute('role', 'status');
+  bloco.after(aviso);
+
+  botao.addEventListener('click', () => {
+    const livro = {
+      id: Number.parseInt(bloco.dataset.livroId, 10),
+      titulo: bloco.dataset.livroTitulo,
+      preco: Number.parseFloat(bloco.dataset.livroPreco),
+      estoque: Number.parseInt(bloco.dataset.livroEstoque, 10),
+    };
+
+    const resultado = Carrinho.adicionar(livro, campoQtd.value);
+
+    aviso.textContent = resultado.mensagem + ' ';
+    aviso.classList.toggle('aviso-carrinho--erro', !resultado.ok);
+
+    if (resultado.ok) {
+      const ver = criarElemento('a', 'Ver carrinho');
+      ver.href = 'carrinho.php';
+      aviso.appendChild(ver);
+    }
+  });
+}
+
+function iniciarPaginaCarrinho() {
+  const corpo = document.getElementById('carrinho-corpo');
+  if (!corpo) {
+    return;
+  }
+
+  const aviso = document.getElementById('carrinho-aviso');
+
+  corpo.addEventListener('change', (evento) => {
+    if (!evento.target.classList.contains('qtd-input')) {
+      return;
+    }
+    const id = Number.parseInt(evento.target.closest('tr').dataset.id, 10);
+    const pedida = Number.parseInt(evento.target.value, 10);
+    const final = Carrinho.alterarQuantidade(id, pedida);
+
+    aviso.textContent = pedida !== final
+      ? 'Quantidade ajustada para ' + final + ' (limite do estoque).'
+      : '';
+  });
+
+  corpo.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('[data-acao="remover"]');
+    if (!botao) {
+      return;
+    }
+    aviso.textContent = '';
+    Carrinho.remover(Number.parseInt(botao.closest('tr').dataset.id, 10));
+  });
+
+  document.getElementById('btn-limpar').addEventListener('click', () => {
+    if (window.confirm('Remover todos os itens do carrinho?')) {
+      aviso.textContent = '';
+      Carrinho.limpar();
+    }
+  });
+
+  document.getElementById('parcelas').addEventListener('change', atualizarValorParcela);
+
+  document.getElementById('form-carrinho').addEventListener('submit', (evento) => {
+    if (Carrinho.itens.length === 0) {
+      evento.preventDefault();
+      return;
+    }
+    const resumo = Carrinho.itens.map((item) => ({ id: item.id, quantidade: item.quantidade }));
+    document.getElementById('itens-json').value = JSON.stringify(resumo);
+  });
+
+  renderizarCarrinho();
+}
+
+document.addEventListener('carrinho:alterado', () => {
+  atualizarContador();
+  renderizarCarrinho();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  atualizarContador();
+  iniciarBotaoAdicionar();
+  iniciarPaginaCarrinho();
+});
+
 Carrinho.carregar();
