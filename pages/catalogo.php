@@ -10,6 +10,21 @@ $pdo = conectar();
 $filtro_categoria = (int) filter_var($_GET['categoria'] ?? 0, FILTER_VALIDATE_INT);
 $pagina           = max(1, (int) filter_var($_GET['pagina'] ?? 1, FILTER_VALIDATE_INT));
 
+$busca            = trim((string) ($_GET['q'] ?? ''));
+
+// Opções de ordenação. O valor vindo da URL só escolhe uma chave desta lista:
+// o texto digitado nunca é colocado no SQL.
+$ordens = [
+    'titulo'     => ['Título (A–Z)',  'l.titulo ASC'],
+    'preco_asc'  => ['Menor preço',   'l.preco ASC, l.titulo ASC'],
+    'preco_desc' => ['Maior preço',   'l.preco DESC, l.titulo ASC'],
+    'recentes'   => ['Mais recentes', 'l.id DESC'],
+];
+$ordem = (string) ($_GET['ordem'] ?? 'titulo');
+if (!isset($ordens[$ordem])) {
+    $ordem = 'titulo';
+}
+
 $categorias = $pdo->query(
     'SELECT c.id, c.nome, COUNT(l.id) AS total
        FROM categorias c
@@ -25,6 +40,14 @@ if ($filtro_categoria > 0) {
     $onde[]   = 'l.categoria_id = ?';
     $params[] = $filtro_categoria;
 }
+
+if ($busca !== '') {
+    $like     = '%' . addcslashes($busca, '%_\\') . '%';
+    $onde[]   = '(l.titulo LIKE ? OR l.autor LIKE ?)';
+    $params[] = $like;
+    $params[] = $like;
+}
+
 $clausula = 'WHERE ' . implode(' AND ', $onde);
 
 $por_pagina = 12;
@@ -41,14 +64,18 @@ $stmt = $pdo->prepare(
     "SELECT l.id, l.titulo, l.autor, l.preco, l.capa, l.estoque
        FROM livros l
        $clausula
-      ORDER BY l.titulo
+      ORDER BY {$ordens[$ordem][1]}
       LIMIT $por_pagina OFFSET $offset"
 );
 $stmt->execute($params);
 $livros = $stmt->fetchAll();
 
-$link = function (array $extra = []) use ($filtro_categoria): string {
-    $query = array_filter(array_merge(['categoria' => $filtro_categoria], $extra));
+$link = function (array $extra = []) use ($filtro_categoria, $busca, $ordem): string {
+    $query = array_filter(array_merge([
+        'categoria' => $filtro_categoria,
+        'q'         => $busca,
+        'ordem'     => $ordem !== 'titulo' ? $ordem : '',
+    ], $extra));
     return url('pages/catalogo.php' . ($query ? '?' . http_build_query($query) : ''));
 };
 
@@ -57,6 +84,19 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>Catálogo</h1>
+
+    <form method="get" action="" class="catalogo-busca">
+        <?php if ($filtro_categoria > 0): ?>
+            <input type="hidden" name="categoria" value="<?= $filtro_categoria ?>">
+        <?php endif; ?>
+        <input type="search" name="q" placeholder="Buscar por título ou autor..." value="<?= e($busca) ?>">
+        <select name="ordem" aria-label="Ordenar por">
+            <?php foreach ($ordens as $chave => [$rotulo]): ?>
+                <option value="<?= e($chave) ?>" <?= $ordem === $chave ? 'selected' : '' ?>><?= e($rotulo) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="btn btn-primario">Buscar</button>
+    </form>
 
     <ul class="categorias">
         <li>
@@ -73,7 +113,12 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
     </ul>
 
-    <p class="nota"><?= $total ?> livro(s) encontrado(s).</p>
+    <p class="nota">
+        <?= $total ?> livro(s) encontrado(s)<?= $busca !== '' ? ' para "' . e($busca) . '"' : '' ?>.
+        <?php if ($busca !== ''): ?>
+            <a href="<?= e($link(['q' => ''])) ?>">Limpar busca</a>
+        <?php endif; ?>
+    </p>
 
     <?php if (empty($livros)): ?>
         <div class="card vazio">Nenhum livro encontrado.</div>
