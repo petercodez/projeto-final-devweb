@@ -16,6 +16,9 @@ $titulo_completo = $titulo_pagina !== ''
     <title><?= e($titulo_completo) ?></title>
     <link rel="stylesheet" href="<?= url('assets/css/reset.css') ?>">
     <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+    <?php foreach (($css_extra ?? []) as $css): ?>
+    <link rel="stylesheet" href="<?= e(url($css)) ?>">
+    <?php endforeach; ?>
     <link rel="stylesheet" href="<?= url('assets/css/responsivo.css') ?>">
 </head>
 <body>
