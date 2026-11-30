@@ -114,4 +114,56 @@ const Carrinho = {
   },
 };
 
+const REGRAS_CARRINHO = {
+  descontoMinimo: 150,
+  descontoPercentual: 0.10,
+  freteFixo: 15,
+  freteGratisAPartirDe: 100,
+  maxParcelas: 6,
+  parcelaMinima: 20,
+};
+
+Carrinho.calcularSubtotal = function () {
+  return arredondar(
+    this.itens.reduce((soma, item) => soma + item.preco * item.quantidade, 0)
+  );
+};
+
+Carrinho.calcularDesconto = function (subtotal) {
+  if (subtotal >= REGRAS_CARRINHO.descontoMinimo) {
+    return arredondar(subtotal * REGRAS_CARRINHO.descontoPercentual);
+  }
+  return 0;
+};
+
+Carrinho.calcularFrete = function (subtotal) {
+  if (subtotal === 0 || subtotal >= REGRAS_CARRINHO.freteGratisAPartirDe) {
+    return 0;
+  }
+  return REGRAS_CARRINHO.freteFixo;
+};
+
+Carrinho.calcularTotais = function () {
+  const subtotal = this.calcularSubtotal();
+  const desconto = this.calcularDesconto(subtotal);
+  const frete = this.calcularFrete(subtotal);
+  const total = arredondar(subtotal - desconto + frete);
+  return { subtotal, desconto, frete, total };
+};
+
+Carrinho.calcularParcelas = function (total) {
+  if (total <= 0) {
+    return [];
+  }
+  const maximo = Math.max(
+    1,
+    Math.min(REGRAS_CARRINHO.maxParcelas, Math.floor(total / REGRAS_CARRINHO.parcelaMinima))
+  );
+  const parcelas = [];
+  for (let n = 1; n <= maximo; n++) {
+    parcelas.push({ numero: n, valor: arredondar(total / n) });
+  }
+  return parcelas;
+};
+
 Carrinho.carregar();
