@@ -12,5 +12,7 @@
 
 <script src="<?= url('assets/js/main.js') ?>"></script>
 <script src="<?= url('assets/js/carrinho.js') ?>"></script>
+<script src="<?= url('assets/js/formulario.js') ?>"></script>
+<script src="<?= url('assets/js/automacoes.js') ?>"></script>
 </body>
 </html>

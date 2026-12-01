@@ -904,3 +904,24 @@ a:hover {
 @media (max-width: 800px) {
   .carrinho__layout { grid-template-columns: 1fr; }
 }
+
+/* ---------- Validação de formulários ---------- */
+.campo--erro input,
+.campo--erro select,
+.campo--erro textarea {
+  border-color: var(--cor-erro);
+}
+
+.campo--erro input:focus,
+.campo--erro select:focus,
+.campo--erro textarea:focus {
+  outline-color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.campo__erro {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+}
