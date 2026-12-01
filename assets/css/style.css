@@ -904,3 +904,61 @@ a:hover {
 @media (max-width: 800px) {
   .carrinho__layout { grid-template-columns: 1fr; }
 }
+
+/* ---------- Validação de formulários ---------- */
+.campo--erro input,
+.campo--erro select,
+.campo--erro textarea {
+  border-color: var(--cor-erro);
+}
+
+.campo--erro input:focus,
+.campo--erro select:focus,
+.campo--erro textarea:focus {
+  outline-color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.campo__erro {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+}
+
+
+/* ---------- Alertas flutuantes ---------- */
+.alerta-info {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.alertas-flutuantes {
+  position: fixed;
+  top: 5rem;
+  right: 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+}
+
+.alerta-flutuante {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.alerta-fechar {
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
