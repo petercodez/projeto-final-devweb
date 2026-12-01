@@ -5,8 +5,8 @@ $titulo_pagina = $titulo_pagina ?? '';
 $pagina_atual  = $pagina_atual ?? '';
 
 $titulo_completo = $titulo_pagina !== ''
-    ? $titulo_pagina . ' | Livraria Online'
-    : 'Livraria Online';
+    ? $titulo_pagina . ' | Mentat Bookstore'
+    : 'Mentat Bookstore';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -29,7 +29,7 @@ $titulo_completo = $titulo_pagina !== ''
 
 <header class="cabecalho">
     <div class="container cabecalho__conteudo">
-        <a href="<?= url('index.php') ?>" class="logo">📚 Livraria<span>Online</span></a>
+        <a href="<?= url('index.php') ?>" class="logo">Mentat<span> Bookstore</span></a>
 
         <button class="menu-toggle" type="button"
                 aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>

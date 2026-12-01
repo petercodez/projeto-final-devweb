@@ -8,10 +8,10 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="container pagina-texto">
-    <h1>Sobre a Livraria Online</h1>
+    <h1>Sobre a Mentat Bookstore</h1>
 
     <p>
-        A Livraria Online nasceu para aproximar leitores de bons livros de forma simples:
+        A Mentat nasceu para aproximar leitores de bons livros de forma simples:
         você escolhe, monta o seu carrinho e acompanha o pedido sem complicação.
     </p>
 

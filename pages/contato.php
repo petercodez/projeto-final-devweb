@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
         <aside class="card contato__info">
             <h2>Outros canais</h2>
             <ul>
-                <li><strong>E-mail:</strong> contato@livraria.example</li>
+                <li><strong>E-mail:</strong> contato@mentat.example</li>
                 <li><strong>Telefone:</strong> (61) 0000-0000</li>
                 <li><strong>Atendimento:</strong> segunda a sexta, das 9h às 18h</li>
             </ul>
