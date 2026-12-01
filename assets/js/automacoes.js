@@ -46,3 +46,71 @@
     campo.value = mascaras[id](campo.value);
   });
 })();
+
+// ---- Preenchimento automático de endereço por CEP (ViaCEP) ----
+(function () {
+  'use strict';
+
+  const campoCep = document.getElementById('cep');
+  if (!campoCep) return;
+
+  const campos = { logradouro: 'logradouro', bairro: 'bairro', cidade: 'localidade', uf: 'uf' };
+  let ultimoCep = '';
+
+  function preencher(dados) {
+    Object.keys(campos).forEach((id) => {
+      const campo = document.getElementById(id);
+      const valor = dados[campos[id]];
+      if (!campo || !valor) return;
+
+      campo.value = valor;
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    const numero = document.getElementById('numero');
+    if (numero) numero.focus();
+  }
+
+  async function buscarEndereco() {
+    const cep = campoCep.value.replace(/\D/g, '');
+    if (cep.length !== 8 || cep === ultimoCep) return;
+
+    ultimoCep = cep;
+    campoCep.style.cursor = 'progress';
+
+    const controlador = new AbortController();
+    const limite = setTimeout(() => controlador.abort(), 6000);
+
+    try {
+      const resposta = await fetch('https://viacep.com.br/ws/' + cep + '/json/', {
+        signal: controlador.signal,
+      });
+      if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+
+      const dados = await resposta.json();
+      if (campoCep.value.replace(/\D/g, '') !== cep) return;
+
+      if (dados.erro) {
+        ultimoCep = '';
+        if (window.Formulario) {
+          window.Formulario.mostrarErro(campoCep, 'CEP não encontrado. Confira o número ou preencha o endereço.');
+        }
+        return;
+      }
+
+      preencher(dados);
+      if (window.Alertas) window.Alertas.sucesso('Endereço preenchido pelo CEP. Informe o número.');
+    } catch (erro) {
+      ultimoCep = '';
+      if (window.Alertas) {
+        window.Alertas.aviso('Não foi possível consultar o CEP agora. Preencha o endereço manualmente.');
+      }
+    } finally {
+      clearTimeout(limite);
+      campoCep.style.cursor = '';
+    }
+  }
+
+  campoCep.addEventListener('input', buscarEndereco);
+  campoCep.addEventListener('blur', buscarEndereco);
+})();
