@@ -1,7 +1,7 @@
 -- =====================================================
--- Livraria Online - Dados de exemplo
--- Execute DEPOIS do schema.sql.
--- Preços, estoques e dados de clientes são fictícios.
+-- Dados de exemplo
+-- Executar DEPOIS do schema.sql.
+-- Preços, estoques e dados de clientes são fictícios
 -- =====================================================
 
 USE livraria_db;
@@ -13,10 +13,14 @@ SET @hash = '$2y$12$fJZIpWSIlkbqYCui4viYVue/xrHYprnVJOrFjyYJdSgIyew..u0CW';
 -- Usuários de teste
 INSERT INTO usuarios (id, nome, email, senha_hash, perfil) VALUES
 (1, 'Administrador', 'admin@livraria.com', @hash, 'admin'),
-(2, 'Cliente Teste', 'cliente@teste.com', @hash, 'cliente');
+(2, 'Cliente Teste', 'cliente@teste.com', @hash, 'cliente'),
+(3, 'Maria Souza', 'maria@teste.com', @hash, 'cliente'),
+(4, 'João Pereira', 'joao@teste.com', @hash, 'cliente');
 
 INSERT INTO clientes (id, usuario_id, cpf, telefone, cep, logradouro, numero, bairro, cidade, uf) VALUES
-(1, 2, '12345678909', '(61) 99999-9999', '70000000', 'Rua de Exemplo', '100', 'Centro', 'Brasília', 'DF');
+(1, 2, '12345678909', '61999999999', '70000000', 'Rua de Exemplo', '100', 'Centro', 'Brasília', 'DF'),
+(2, 3, '52998224725', '61988887777', '70040010', 'SQS 308 Bloco A', '10', 'Asa Sul', 'Brasília', 'DF'),
+(3, 4, '11144477735', '6133334444', '71000000', 'Quadra 5', '22', 'Taguatinga Norte', 'Brasília', 'DF');
 
 -- Categorias
 INSERT INTO categorias (id, nome, descricao) VALUES
