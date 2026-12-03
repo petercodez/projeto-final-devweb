@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/conexao.php';
+require_once __DIR__ . '/../../includes/pedidos.php';
 
 exigir_admin();
 
