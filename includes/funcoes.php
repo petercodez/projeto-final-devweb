@@ -55,3 +55,25 @@ function validar_cpf(string $cpf): bool
 
     return true;
 }
+
+function formatar_cpf(string $cpf): string
+{
+    $d = somente_digitos($cpf);
+
+    return strlen($d) === 11
+        ? substr($d, 0, 3) . '.' . substr($d, 3, 3) . '.' . substr($d, 6, 3) . '-' . substr($d, 9, 2)
+        : $cpf;
+}
+
+function formatar_telefone(?string $telefone): string
+{
+    $d = somente_digitos((string) $telefone);
+
+    if (strlen($d) === 11) {
+        return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 5) . '-' . substr($d, 7);
+    }
+    if (strlen($d) === 10) {
+        return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 4) . '-' . substr($d, 6);
+    }
+    return (string) $telefone;
+}
